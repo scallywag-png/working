@@ -1,0 +1,23 @@
+{%extends 'produts/layout.html'%}
+
+{%block title%}Form for adding text{%endblock%}
+
+{%block content%}
+<div class="features">
+    <h1>Form for adding text</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{form.title}}
+        {{form.anons}}
+        {{form.full_text}}
+        {{form.data}}
+        <span>{{error}}</span>
+        <input type="text" placeholder="Name of adding text" class="form-control"><br>
+        <input type="text" placeholder="Anounce of adding text" class="form-control"><br>
+        <textarea class="form-control" placeholder="Text of article"></textarea><br>
+        <input type="data" class="form-control"><br>
+        <input type="time" class="form-control"><br>
+        <button class="btn btn-succes" type="submit">Add article</button>
+    </form>
+</div>
+{%endblock%}
